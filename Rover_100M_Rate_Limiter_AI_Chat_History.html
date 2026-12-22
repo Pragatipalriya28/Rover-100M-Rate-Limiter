@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100M/Min Rate Limiter — AI Chat History</title>
+<style>
+:root { color-scheme: light; --ink:#202938; --muted:#667085; --line:#e5e7eb; --accent:#2457a7; --paper:#ffffff; --bg:#f3f5f8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+header { background:#172b4d; color:#fff; padding:34px 22px; }
+.header-inner { max-width:960px; margin:auto; }
+header h1 { margin:0 0 7px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.25; }
+header p { margin:0; color:#d7e2f3; }
+main { max-width:960px; margin:28px auto 56px; padding:38px 46px; background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 5px 22px rgba(16,24,40,.06); }
+h1,h2,h3,h4 { line-height:1.3; color:#182b49; }
+h1 { font-size:1.9rem; } h2 { margin-top:2.1em; padding-bottom:.35em; border-bottom:1px solid var(--line); font-size:1.45rem; }
+h3 { margin-top:1.7em; font-size:1.17rem; }
+p,li { overflow-wrap:anywhere; }
+a { color:var(--accent); }
+blockquote { margin:1.2em 0; padding:.2em 1.1em; border-left:4px solid #9bb7e5; color:#475467; background:#f7f9fc; }
+pre { overflow-x:auto; padding:16px; border-radius:9px; background:#101828; color:#e6edf7; font-size:.9rem; line-height:1.5; }
+code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+:not(pre) > code { padding:.12em .35em; border-radius:4px; background:#eef2f7; color:#344054; }
+table { border-collapse:collapse; width:100%; display:block; overflow-x:auto; }
+th,td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+th { background:#f3f6fb; }
+hr { border:0; border-top:1px solid var(--line); margin:2em 0; }
+footer { max-width:960px; margin:-32px auto 32px; padding:0 8px; color:var(--muted); font-size:.86rem; }
+@media(max-width:640px) { main { margin:14px 10px 40px; padding:22px 18px; } header { padding:26px 18px; } }
+@media print { body { background:#fff; } header { background:#fff; color:#111; padding:0 0 20px; } header p { color:#444; } main { margin:0; max-width:none; padding:0; border:0; box-shadow:none; } footer { display:none; } a { color:inherit; text-decoration:none; } }
+</style>
+</head>
+<body>
+<header><div class="header-inner"><h1>100M/Min Rate Limiter</h1><p>AI Chat History · Project planning, review, design improvements, and final cleanup</p></div></header>
+<main>
+<p>We are starting a professional system design project for a company assessment.</p>
+<p>Project Name: 100M/Min Rate Limiter</p>
+<p>Objective:<br />
+Design a globally distributed API rate limiting system capable of handling 100 million requests per minute.</p>
+<p>Before creating any files or writing implementation code, first analyze the complete problem and prepare a detailed project plan.</p>
+<p>The design must cover:</p>
+<ol>
+<li>Functional and non-functional requirements.</li>
+<li>System architecture and component responsibilities.</li>
+<li>Distributed rate limiting algorithms.</li>
+<li>Redis-based distributed counter management.</li>
+<li>API Gateway and load balancing.</li>
+<li>Scalability and high availability.</li>
+<li>Failure handling and disaster recovery.</li>
+<li>Security and monitoring.</li>
+<li>Performance calculations and trade-offs.</li>
+</ol>
+<p>Important instructions:</p>
+<ul>
+<li>Follow professional system design documentation standards.</li>
+<li>Explain assumptions clearly.</li>
+<li>Do not invent benchmark results.</li>
+<li>Identify technical challenges and trade-offs.</li>
+<li>Keep the solution realistic and production-oriented.</li>
+<li>Do not modify files outside this project folder.</li>
+<li>Do not create the final submission yet.</li>
+</ul>
+<p>First provide the complete project plan and wait for my review before proceeding.</p>
+<h1>Project Plan: 100M/Min Rate Limiter</h1>
+<p>I’ll first inspect the project folder for existing documentation and instructions, then prepare a design plan grounded in the project context. I won’t create or modify files, write implementation code, or prepare the final submission at this stage.</p>
+<p>The plan will cover:</p>
+<ol>
+<li><strong>Scope and assumptions</strong> — request rate, traffic distribution, regions, tenants, quota types, consistency expectations, and what the system does not cover.</li>
+<li><strong>Requirements</strong> — functional behavior and measurable non-functional goals, with proposed targets clearly marked as assumptions for review.</li>
+<li><strong>Architecture</strong> — request path and responsibilities for clients, DNS/global routing, load balancers, API gateways, rate-limit services, Redis, configuration, and observability.</li>
+<li><strong>Rate-limiting algorithms</strong> — candidate algorithms, how they behave under bursts and distributed traffic, and the recommended approach by use case.</li>
+<li><strong>Redis counter design</strong> — key structure, atomic updates, expiration, sharding, hot keys, replication, and consistency limits.</li>
+<li><strong>Gateway and load balancing</strong> — enforcement placement, routing, retries, timeouts, connection handling, and protection from retry amplification.</li>
+<li><strong>Scale and availability</strong> — capacity model, regional strategy, horizontal scaling, bottlenecks, and failure domains.</li>
+<li><strong>Failure handling and recovery</strong> — Redis or region outages, fail-open versus fail-closed choices, degraded modes, backup and recovery, and disaster-recovery trade-offs.</li>
+<li><strong>Security and operations</strong> — identity and quota-key protection, access controls, abuse resistance, metrics, alerts, tracing, and operational controls.</li>
+<li><strong>Capacity calculations and trade-offs</strong> — transparent estimates from stated assumptions, formulas, and sensitivity points. I’ll distinguish calculated estimates from unknowns that require workload data; I won’t present unverified figures as benchmarks.</li>
+<li><strong>Review checkpoints</strong> — decisions that need your input before turning the plan into detailed design documentation.</li>
+</ol>
+<p>I’ll now inspect the existing project context and then return the complete plan here for your review.</p>
+<p>Please continue with the folder inspection and provide the complete detailed project plan here. Do not create any files yet.</p>
+<p>Worked for 53s</p>
+<h1>Project Plan: 100M/Min Rate Limiter</h1>
+<h2>1. Folder inspection</h2>
+<p>The project folder contains no files or subdirectories. The inspection found no existing project documentation or <code>AGENTS.md</code> instructions. I have not created or modified any files.</p>
+<h2>2. Project objective</h2>
+<p>Develop a production-oriented design for a globally distributed API rate limiter with a stated peak load of <strong>100 million requests per minute</strong>.</p>
+<p>That rate converts to:</p>
+<ul>
+<li><strong>1.67 million requests per second on average</strong> at the stated peak.</li>
+<li>A higher instantaneous rate may occur due to bursts, uneven traffic, retries, or regional concentration. The 100M/min figure alone does not establish the required burst capacity.</li>
+</ul>
+<p>These are arithmetic conversions, not benchmark results. The design must state its assumptions and make clear which capacity figures need workload data or testing to validate.</p>
+<h2>3. Scope and assumptions to establish</h2>
+<p>The detailed design should start by defining assumptions, because they affect the architecture and capacity model:</p>
+<ul>
+<li><strong>Traffic:</strong> whether 100M/min is sustained peak, short-duration peak, or an aggregate across APIs; expected burst size and duration; request and response sizes.</li>
+<li><strong>Geography:</strong> number and location of regions, traffic split by region, user-to-region routing, and latency expectations.</li>
+<li><strong>Quota subjects:</strong> whether limits apply per API key, account, user, IP address, endpoint, or combinations of these.</li>
+<li><strong>Quota shapes:</strong> fixed or rolling time windows, request rates, burst allowances, weighted requests, and concurrent-request limits.</li>
+<li><strong>Policy behavior:</strong> whether limits are hard caps or best-effort global limits; how quickly policy changes must take effect.</li>
+<li><strong>Consistency:</strong> acceptable overshoot across regions, and whether strict global enforcement is required for any quota class.</li>
+<li><strong>Availability:</strong> service availability target, regional recovery expectations, and the behavior when rate-limit dependencies are unavailable.</li>
+<li><strong>Deployment constraints:</strong> cloud or provider assumptions, managed versus self-hosted Redis, and existing API gateway or identity systems.</li>
+<li><strong>Cost and retention:</strong> budget constraints, metrics and audit retention, and any regulatory or data-residency requirements.</li>
+</ul>
+<p>Where these facts are unknown, the design will identify them as open assumptions rather than silently treating estimates as requirements.</p>
+<h2>4. Requirements</h2>
+<h3>Functional requirements</h3>
+<p>The system should:</p>
+<ul>
+<li>Define, publish, and update rate-limit policies.</li>
+<li>Identify a request’s applicable quota keys and policy.</li>
+<li>Permit or reject requests and return a useful response, including remaining quota and reset information where appropriate.</li>
+<li>Support multiple quota dimensions and endpoint-specific costs.</li>
+<li>Handle bursts according to the selected algorithm and policy.</li>
+<li>Provide a way to inspect policy decisions and usage without exposing sensitive key material.</li>
+<li>Support controlled rollout and rollback of policy changes.</li>
+<li>Distinguish normal throttling from internal limiter failures for clients and operators.</li>
+</ul>
+<h3>Non-functional requirements</h3>
+<p>The design should propose explicit targets for:</p>
+<ul>
+<li><strong>Throughput:</strong> handling the stated peak and a separately defined burst envelope.</li>
+<li><strong>Latency:</strong> an added latency budget for the limiter, including regional and cross-region paths.</li>
+<li><strong>Availability:</strong> limiter and API availability objectives, including dependency failure behavior.</li>
+<li><strong>Accuracy:</strong> permitted overshoot for distributed quotas and behavior for strict quotas.</li>
+<li><strong>Scalability:</strong> adding gateway, limiter, and datastore capacity without a full redesign.</li>
+<li><strong>Resilience:</strong> isolating regional and dependency failures and recovering from them.</li>
+<li><strong>Security:</strong> protecting credentials, quota identifiers, policies, and administrative actions.</li>
+<li><strong>Operability:</strong> monitoring, alerting, capacity planning, and safe policy changes.</li>
+</ul>
+<p>Specific service-level objectives should be chosen after the traffic and product assumptions are reviewed.</p>
+<h2>5. Proposed architecture to evaluate</h2>
+<p>The detailed design should describe the request path and define the responsibility of each component:</p>
+<ol>
+<li><strong>DNS and global traffic management</strong> route clients to an appropriate healthy region.</li>
+<li><strong>Regional load balancers</strong> distribute traffic across gateway instances and remove unhealthy targets.</li>
+<li><strong>API gateways</strong> authenticate or validate identity as appropriate, derive quota dimensions, invoke the limiter, and enforce the decision.</li>
+<li><strong>Rate-limit service</strong> applies policy logic and performs atomic quota updates. It can run as a gateway-integrated module or a separate service; the design should compare the latency, isolation, and operational trade-offs.</li>
+<li><strong>Regional Redis clusters</strong> hold short-lived distributed counters or token-bucket state. Redis topology and sharding should be sized from the number of active keys and operation patterns, not request volume alone.</li>
+<li><strong>Policy/configuration service</strong> distributes versioned policies and supports validation, staged rollout, and rollback.</li>
+<li><strong>Observability pipeline</strong> collects metrics, logs, and traces while avoiding sensitive identifiers and excessive per-key cardinality.</li>
+<li><strong>Administrative interface and audit trail</strong> control policy changes and record who changed what.</li>
+</ol>
+<p>The plan should include a request-flow diagram in the eventual design document, along with the paths taken during throttling and dependency failure.</p>
+<h2>6. Distributed algorithms to compare</h2>
+<p>The design should compare algorithms against burst handling, precision, state cost, and distributed coordination:</p>
+<ul>
+<li><strong>Fixed window:</strong> simple and inexpensive, but permits boundary bursts.</li>
+<li><strong>Sliding window log:</strong> precise within the window, but state and write volume can be high.</li>
+<li><strong>Sliding window counter:</strong> lower state cost than a log, with an approximation around window boundaries.</li>
+<li><strong>Token bucket:</strong> supports a configured sustained rate and burst capacity; often a practical default for API traffic.</li>
+<li><strong>Leaky bucket:</strong> smooths output but may add queueing or delay, which may not suit synchronous APIs.</li>
+<li><strong>Local plus global enforcement:</strong> local checks can absorb traffic and reduce central calls, while a shared or coordinated layer enforces broader quotas. This introduces overshoot and synchronization trade-offs.</li>
+</ul>
+<p>The recommendation should be selected per quota class. The plan should explicitly distinguish per-region or best-effort limits from quotas that require strict global enforcement. Strict global enforcement may require cross-region coordination and incur higher latency or lower availability during partitions.</p>
+<h2>7. Redis-based distributed counter management</h2>
+<p>The design should specify:</p>
+<ul>
+<li>A deterministic key scheme based on policy version, quota subject, and time bucket or bucket state.</li>
+<li>Key hashing and cluster partitioning, plus how uneven key popularity is detected and addressed.</li>
+<li>Atomic updates using Redis commands, transactions, or Lua scripts, with the chosen method and its operational constraints.</li>
+<li>Expiration rules that clean up completed windows without prematurely deleting active state.</li>
+<li>Memory estimates based on active quota cardinality, bytes per key, metadata overhead, replication, and safety headroom. Exact usage should be measured in the target Redis configuration.</li>
+<li>Hot-key mitigation for high-volume subjects, noting that splitting a key can weaken strict enforcement unless the allocation is coordinated.</li>
+<li>Connection pooling, pipelining where appropriate, timeout budgets, and protection against retry storms.</li>
+<li>Replication and failover behavior, including the possibility of lost recent writes or stale state.</li>
+<li>Isolation between tenants or policy classes where noisy neighbors could affect critical quotas.</li>
+</ul>
+<p>Redis should not be described as providing strict global atomicity across independent regional clusters unless the selected deployment actually offers that property.</p>
+<h2>8. API gateway and load balancing</h2>
+<p>The design should cover:</p>
+<ul>
+<li>Where identity is verified and how trusted quota identifiers are derived.</li>
+<li>How gateway instances call the limiter, including timeouts, connection reuse, overload protection, and bounded retries.</li>
+<li>Whether simple checks are local, remote, or hybrid.</li>
+<li>How gateways behave when the limiter is slow or unavailable.</li>
+<li>How global routing handles health, regional capacity, failover, and data-residency constraints.</li>
+<li>How request retries from clients and gateways are controlled to avoid multiplying load.</li>
+<li>Standard throttling responses, including status code and retry guidance, with policy-specific headers where useful.</li>
+<li>Separation of gateway capacity from limiter and Redis capacity so one overloaded tier does not hide another’s failure.</li>
+</ul>
+<h2>9. Scalability and high availability</h2>
+<p>The detailed plan should analyze:</p>
+<ul>
+<li>Horizontal scaling of gateways and limiter workers.</li>
+<li>Redis sharding based on key distribution and command throughput.</li>
+<li>Independent regional capacity and the impact of traffic imbalance.</li>
+<li>Regional isolation so a local failure does not take down healthy regions.</li>
+<li>Policy distribution and cache freshness across regions.</li>
+<li>Capacity reserves for failover. A surviving region must have enough headroom for the traffic it is expected to accept.</li>
+<li>Autoscaling signals and their limits, especially where stateful Redis scaling or shard movement cannot react quickly.</li>
+<li>Load shedding and priority classes if the system is overloaded.</li>
+<li>Degradation in the presence of hot tenants or unexpectedly high key cardinality.</li>
+</ul>
+<p>The plan should not infer node counts or Redis throughput from the headline request rate alone; those depend on operations per request, policy checks, request distribution, and measured deployment behavior.</p>
+<h2>10. Failure handling and disaster recovery</h2>
+<p>The design should make explicit choices for:</p>
+<ul>
+<li>Redis timeouts, partial shard failures, and cluster failover.</li>
+<li>Limiter service overload or unavailability.</li>
+<li>Loss of a region or global-routing disruption.</li>
+<li>Stale or unavailable policy configuration.</li>
+<li>State loss during recovery and its effect on quota overshoot.</li>
+<li><strong>Fail-open versus fail-closed:</strong> fail-open preserves API availability but can permit abuse or quota violations; fail-closed preserves enforcement but can reject legitimate traffic. The policy may differ by API or quota class.</li>
+<li>Local fallback limits, cached policy behavior, and bounded degraded operation.</li>
+<li>Backup and restore needs for durable configuration versus ephemeral counters.</li>
+<li>Recovery point and recovery time objectives for policy/configuration and regional service restoration.</li>
+</ul>
+<p>Counter recovery should not be treated like configuration recovery: many short-window counters are ephemeral, while policy definitions and audit records generally need durable storage.</p>
+<h2>11. Security and monitoring</h2>
+<p>Security topics should include:</p>
+<ul>
+<li>Authentication and authorization for policy administration.</li>
+<li>Encryption in transit and at rest where supported by the deployment.</li>
+<li>Least-privilege access to Redis and configuration systems.</li>
+<li>Safe handling, hashing, or tokenization of quota identifiers in telemetry.</li>
+<li>Protection against spoofed identity headers, key enumeration, and deliberate hot-key attacks.</li>
+<li>Change audit, secret rotation, and incident access controls.</li>
+</ul>
+<p>Monitoring should cover:</p>
+<ul>
+<li>Request volume and allow/deny rates by bounded dimensions.</li>
+<li>Limiter decision latency and dependency latency.</li>
+<li>Redis command latency, errors, memory, connections, shard balance, and failovers.</li>
+<li>Gateway saturation, queueing, timeouts, and retry rates.</li>
+<li>Policy propagation delay and configuration errors.</li>
+<li>Regional traffic balance and failover health.</li>
+<li>Alerts for overload, rising throttles, dependency degradation, and unusual cardinality.</li>
+</ul>
+<p>High-cardinality per-user metrics can overwhelm telemetry systems and expose sensitive usage patterns. The design should prefer aggregate metrics and sampled or access-controlled diagnostics.</p>
+<h2>12. Performance calculations and trade-offs</h2>
+<p>The eventual design should show calculations from stated inputs, including:</p>
+<ul>
+<li>Average requests per second implied by 100M/min: <strong>about 1.67M/s</strong>.</li>
+<li>Peak and burst rates under explicit assumptions.</li>
+<li>Expected limiter operations per API request, including multi-dimensional quotas.</li>
+<li>Approximate operations per second per region under the assumed traffic split.</li>
+<li>Number of active counter keys from subject cardinality and window duration.</li>
+<li>Redis memory estimates with stated assumptions and replication/headroom factors.</li>
+<li>Network and latency implications of local, regional, or cross-region enforcement.</li>
+<li>Capacity reserve required for regional failover.</li>
+<li>Trade-offs among exactness, latency, availability, cost, and operational complexity.</li>
+</ul>
+<p>Every estimate should be labeled as an assumption-based calculation. No benchmark result should be claimed without measurements from a named environment and workload.</p>
+<h2>13. Technical challenges to address</h2>
+<p>The detailed design should explicitly discuss:</p>
+<ul>
+<li>Hot keys and skewed tenant traffic.</li>
+<li>Approximate versus strict global limits.</li>
+<li>Cross-region coordination latency and partition behavior.</li>
+<li>Redis memory growth from high key cardinality.</li>
+<li>Burst amplification from retries and client behavior.</li>
+<li>Policy rollout consistency.</li>
+<li>Failure-mode choices that differ by endpoint or abuse risk.</li>
+<li>Regional failover capacity and counter-state discontinuity.</li>
+<li>Telemetry cardinality and privacy.</li>
+</ul>
+<h2>14. Deliverables after plan review</h2>
+<p>Once this plan is reviewed, the next step can be a detailed design outline and decision record. After assumptions and trade-offs are settled, that material can be developed into the final submission. No final submission or project files have been created.</p>
+<p>Review the proposed project plan critically.</p>
+<p>Before moving forward, identify any missing technical requirements, weak assumptions, scalability risks, or design gaps.</p>
+<p>Also ensure that the final design includes:</p>
+<ol>
+<li>Clear architecture diagrams.</li>
+<li>End-to-end request flow with examples.</li>
+<li>Detailed comparison of rate-limiting algorithms.</li>
+<li>Realistic capacity and memory calculations.</li>
+<li>Regional failure and recovery scenarios.</li>
+<li>Clear trade-offs and design decision explanations.</li>
+</ol>
+<p>Do not create or modify any files yet. Return the improvements and wait for my approval.</p>
+<h2>Critical review</h2>
+<p>The plan covers the right major areas, but several points need tightening before it can guide a detailed design. Most importantly, <strong>100M requests per minute does not define the workload well enough to size the system</strong>. It gives an average rate of about <strong>1.67 million requests per second</strong>, but tells us little about bursts, regional skew, quota-key popularity, or the number of Redis operations per request. Capacity estimates built on that number alone would be weak.</p>
+<h2>Gaps and improvements to resolve</h2>
+<h3>Workload and policy requirements</h3>
+<p>Add explicit requirements or clearly labeled assumptions for:</p>
+<ul>
+<li>Peak duration, burst size, and traffic shape at sub-minute intervals.</li>
+<li>Request distribution across regions, tenants, and quota keys, including skew and top-tenant concentration.</li>
+<li>Number of active keys, policies, and quota dimensions per request.</li>
+<li>Window types, burst capacity, weighted requests, and whether concurrency limits are in scope.</li>
+<li>Whether requests can be charged against multiple quotas atomically. A request that passes one quota but fails another needs defined accounting behavior.</li>
+<li>Policy update propagation time, versioning, and behavior for requests during rollout.</li>
+<li>Client response semantics, including throttling status, retry guidance, and whether quota headers are required.</li>
+<li>Explicit latency, availability, accuracy, and recovery objectives. Without targets, algorithm and failure-mode recommendations remain subjective.</li>
+</ul>
+<h3>Architecture and request path</h3>
+<p>The architecture needs a clearer decision on where enforcement occurs. Compare gateway-integrated checks, a separate regional limiter service, and a hybrid arrangement. For each, explain the extra network hop, failure isolation, scaling needs, and operational complexity.</p>
+<p>Also define:</p>
+<ul>
+<li>How identity and quota keys are derived and trusted.</li>
+<li>Whether a gateway request makes one datastore operation or several for multiple quotas.</li>
+<li>Timeout and retry budgets across the full request path.</li>
+<li>How retries are made safe against double charging.</li>
+<li>How overload protection and admission control prevent the limiter itself from becoming a traffic amplifier.</li>
+</ul>
+<p>The final design should include a <strong>system context diagram</strong>, a <strong>regional deployment diagram</strong>, and a <strong>request-path sequence diagram</strong>. Each should label synchronous and asynchronous paths, stateful components, and regional boundaries.</p>
+<h3>Algorithms and distributed consistency</h3>
+<p>The algorithm comparison should use the same criteria for every candidate: burst behavior, boundary behavior, precision, state per key, operations per request, coordination needs, latency, and failure behavior.</p>
+<p>The plan should also address questions that are not yet settled:</p>
+<ul>
+<li>Whether the default is token bucket, sliding window, or a different algorithm for different quota types.</li>
+<li>How token-bucket state is represented and updated atomically.</li>
+<li>Whether fixed-window boundary bursts are acceptable.</li>
+<li>How weighted costs are handled.</li>
+<li>How multiple quotas are evaluated without inconsistent partial updates.</li>
+<li>How local token allocations or regional quotas affect overshoot and fairness.</li>
+<li>Which quotas require strict global enforcement and what availability or latency cost is accepted for them.</li>
+</ul>
+<p>“Strict global enforcement” needs a concrete definition, such as a maximum permitted overshoot and the conditions under which it applies.</p>
+<h3>Capacity and Redis sizing</h3>
+<p>The current plan correctly avoids inventing benchmarks, but its calculation approach needs a more explicit model. The final design should calculate at least:</p>
+<ol>
+<li><strong>Gateway request rate</strong> under average, peak, burst, and regional-failover conditions.</li>
+<li><strong>Limiter operation rate</strong>, including quota dimensions, policy lookups, cache hits, and retries.</li>
+<li><strong>Redis operation rate</strong> by command or script, not just API requests per second.</li>
+<li><strong>Active key count</strong> from key cardinality and expiration/window behavior.</li>
+<li><strong>Memory use</strong> using an explicit per-key model that accounts for key and value bytes, Redis object/allocator overhead, fragmentation, metadata, and replicas.</li>
+<li><strong>Headroom</strong> for failover, uneven shard distribution, resharding, and growth.</li>
+<li><strong>Network load</strong> between gateways, limiter services, and Redis.</li>
+<li><strong>Regional failover load</strong> when traffic shifts to surviving regions.</li>
+</ol>
+<p>Every estimate should state inputs and show its formula. Unknown inputs should become a sensitivity table rather than false precision. Actual shard counts and per-node throughput should remain unclaimed until validated against the chosen Redis version, instance type, topology, and workload through testing.</p>
+<h3>Regional failure and recovery</h3>
+<p>Add scenario walkthroughs for:</p>
+<ul>
+<li>One Redis shard failing while the rest of its cluster is healthy.</li>
+<li>A regional Redis cluster becoming unavailable.</li>
+<li>A complete region loss and traffic shift.</li>
+<li>A global routing or control-plane failure.</li>
+<li>Policy service failure while gateways continue serving.</li>
+<li>Recovery when counters are stale, lost, or reconstructed.</li>
+</ul>
+<p>For each, specify detection, routing or fallback behavior, enforcement mode, expected quota overshoot, client impact, and recovery steps. Clarify whether traffic may shift to another region’s limiter and Redis, and what that means for latency and cross-region consistency.</p>
+<p>The plan should distinguish durable policy/configuration recovery from ephemeral counter recovery, and define recovery targets once availability requirements are known.</p>
+<h3>Security and operations</h3>
+<p>The design should specify protections against forged identity headers, quota-key spoofing, key enumeration, and deliberate hot-key attacks. It should also define audit requirements for policy changes and operational overrides.</p>
+<p>Observability should include bounded-cardinality service metrics, sampled diagnostics for individual quota subjects, and alerts tied to the stated objectives. Add dashboards or operational views for regional health, quota decisions, Redis saturation, failovers, and policy propagation.</p>
+<h2>Required structure for the final design</h2>
+<p>The final design should include:</p>
+<ol>
+<li><strong>Architecture diagrams</strong> for system context, regional deployment, and request flow.</li>
+<li><strong>End-to-end request examples</strong>, including an allowed request, a throttled request, and a dependency-failure path.</li>
+<li><strong>A detailed algorithm comparison</strong> with consistent criteria and a justified recommendation.</li>
+<li><strong>Transparent capacity and memory calculations</strong>, with assumptions, formulas, and sensitivity analysis.</li>
+<li><strong>Regional failure and recovery scenarios</strong> with specific behavior and client impact.</li>
+<li><strong>Decision explanations</strong> that connect requirements to trade-offs for consistency, availability, latency, cost, and complexity.</li>
+<li><strong>A decision and open-assumptions section</strong> so reviewers can distinguish confirmed requirements from design choices still awaiting validation.</li>
+</ol>
+<p>No files have been created or modified. I’ll wait for your approval before proceeding.</p>
+<p>I approve the critical review and the proposed improvements.</p>
+<p>Now proceed with the detailed system design for the 100M/Min Rate Limiter.</p>
+<p>Create a professional DESIGN.md document inside the current project folder.</p>
+<p>Requirements:</p>
+<ol>
+<li>Include all 7 sections from the required final design structure.</li>
+<li>Add system context, regional deployment, and request-flow diagrams using Mermaid.</li>
+<li>Explain algorithms with practical examples.</li>
+<li>Include transparent capacity and Redis memory calculations.</li>
+<li>Include failure and recovery scenarios.</li>
+<li>Clearly distinguish assumptions, estimates, and confirmed decisions.</li>
+<li>Explain every major architectural decision and its trade-offs.</li>
+<li>Use professional engineering documentation standards.</li>
+</ol>
+<p>Important:</p>
+<ul>
+<li>Do not write application implementation code yet.</li>
+<li>Do not modify any existing files outside this project.</li>
+<li>Do not invent benchmark results.</li>
+<li>Make the document technically accurate and suitable for a professional engineering assessment.</li>
+</ul>
+<p>After creating DESIGN.md, review it for missing sections and technical inconsistencies, then report what was created and any remaining open questions.</p>
+<p>Worked for 1m 59s</p>
+<p>&amp;#x20; Edited DESIGN.md+274-0</p>
+<p>Created and reviewed DESIGN.md.</p>
+<p>It contains all seven required sections, three Mermaid diagrams, request examples, algorithm comparisons, transparent capacity and Redis memory calculations, regional failure scenarios, and documented architectural trade-offs. It distinguishes confirmed inputs from planning assumptions and estimates, and makes no benchmark claims.</p>
+<p>The review confirmed the seven sections are present, all three Mermaid blocks are fenced, and the core rate and memory arithmetic is consistent. <strong>No implementation code was added.</strong></p>
+<p>Remaining open questions are listed in the document: burst profile, regional traffic split and failover target, latency and availability objectives, acceptable quota overshoot, active key cardinality, exactness needs, deployment platform, and per-policy failure behavior. Redis throughput, memory overhead, and final capacity remain unvalidated until the workload and deployment are specified and tested.</p>
+<p>Review the current DESIGN.md as a technical interviewer.</p>
+<ol>
+<li>Identify any incorrect calculations, weak technical explanations, or unrealistic assumptions.</li>
+<li>Check whether all three Mermaid diagrams are valid and understandable.</li>
+<li>Identify questions an interviewer may ask about this design.</li>
+<li>Suggest improvements suitable for a fresher-level system design submission.</li>
+<li>Do not modify DESIGN.md yet. Give me the review first.</li>
+</ol>
+<p>Worked for 39s</p>
+<h1>Interview Review of <code>DESIGN.md</code></h1>
+<p>I did not modify the document.</p>
+<h2>1. Calculations and technical explanations</h2>
+<h3>Calculations that check out</h3>
+<ul>
+<li><code>100,000,000 / 60 ≈ 1,666,667 requests/second</code> is correct.</li>
+<li>With an even three-region split, <code>≈555,556 requests/second/region</code> is correct.</li>
+<li>With one region lost and even redistribution across two survivors, <code>≈833,334 requests/second/survivor</code> is correct.</li>
+<li>The memory arithmetic is internally consistent: 60M keys × 400 bytes = 24 GB decimal; doubling for one full replica gives 48 GB; adding 30% gives 62.4 GB.</li>
+</ul>
+<h3>Issues and weak explanations</h3>
+<ul>
+<li><strong>The active-key estimate is not derived from a workload.</strong> “10 million active subjects × 2 dimensions × 3 regions” may double-count or misrepresent keys. Account and API key dimensions may have different cardinalities, and only active subjects that issue requests within the retention period need state. Label this as a scenario and show alternatives, for example a low/base/high key-count table.</li>
+<li><strong>The memory estimate is too coarse for capacity planning.</strong> A uniform 400 bytes/key cannot reliably represent Redis memory use. Key length, data structure, encoding, TTL metadata, allocator behavior, and replication implementation all matter. The document correctly calls for measurement, but the 62.4 GB figure could still look like a recommendation. Say clearly that it is an illustrative arithmetic scenario, not a provisioned capacity estimate.</li>
+<li><strong>“30% headroom” is unsupported.</strong> It is a planning assumption without a stated reason. Either remove it or present it as one sensitivity point alongside other headroom values.</li>
+<li><strong>The request-operation model is oversimplified.</strong> One script per request is plausible only if every checked quota key can participate in one atomic operation on one Redis shard. In Redis Cluster, a script cannot generally operate atomically across hash slots. Hash-tagging all relevant keys may concentrate a tenant’s dimensions on one shard, and large or numerous tenant keys can create uneven load. This is a central design constraint and deserves more explanation.</li>
+<li><strong>Retry arithmetic is only approximate.</strong> <code>base × (1+q)</code> is valid if <code>q</code> means the fraction of original requests that each get exactly one additional attempt. Clarify that definition; retries can amplify under overload, so this is not a stable capacity model in a feedback loop.</li>
+<li><strong>The token bucket example lacks time-window interpretation.</strong> B=120 and r=2/s is a coherent example, but it is not equivalent to a simple “120 per minute” limit: a full bucket permits 120 immediately, then refills at 2/s. Add an example showing the bucket after a burst and how request cost affects it.</li>
+<li><strong>The sliding-window explanation is too brief.</strong> The approximation formula should be shown, such as current-window count plus the previous-window count weighted by the fraction of the prior window still relevant. Also note that it is an estimate, not an exact rolling count.</li>
+<li><strong>“Bounded overshoot” is asserted but not quantified.</strong> Regional independent buckets do not automatically give a useful bound unless budgets, leases, or token allocations have concrete rules. The design should show a simple example of how regional quota allocations bound total allowance and what happens when a region cannot contact the allocator.</li>
+<li><strong>“Strict global” is still unresolved.</strong> A single global authority is described as higher-latency and less available across partitions, but the design could explain the alternatives more concretely: centralized serialization, regional leased budgets, or approximate local enforcement.</li>
+<li><strong>Redis recovery semantics need a more precise example.</strong> A replica promotion may lose recent writes depending on replication and failover semantics. “Reinitialize conservatively” can over-deny. Explain a simple recovery policy and its impact, while keeping vendor-specific behavior conditional.</li>
+<li><strong>No latency budget is proposed.</strong> It is appropriate not to invent an SLO, but an interviewer may expect a placeholder budget decomposition (gateway, limiter hop, Redis, response) labeled for validation.</li>
+<li><strong>Availability objectives are left open.</strong> That is honest, but the design would be more assessable if it gave illustrative target options or explicitly said that architecture selection is conditional on the eventual SLO.</li>
+</ul>
+<h2>2. Mermaid diagrams</h2>
+<p>All three diagrams appear syntactically plausible Mermaid:</p>
+<ol>
+<li><strong>System context:</strong> understandable at a high level, but it sends all gateway and limiter telemetry through <code>G3 --&gt; O</code> and omits <code>L3 --&gt; O</code>. This looks accidental and makes observability appear dependent on one region. Show each region’s telemetry path or use a shared regional/agent abstraction.</li>
+<li><strong>Regional deployment:</strong> understandable and correctly separates regional components, but the policy control plane is outside the diagram while routing into gateway fleets. It would help to show where it runs, how policy distribution reaches each region, and observability paths. The diagram also does not show cross-region counter state—which is a reasonable choice, but label the Redis clusters as independent.</li>
+<li><strong>Request sequence:</strong> clear for the happy and throttled paths. It does <strong>not</strong> actually show the dependency-failure path even though the prose describes one. Add an <code>alt Redis healthy / timeout</code> branch or another sequence diagram fragment to make the failure behavior reviewable. Also, <code>R--&gt;&gt;L: remaining, reset</code> should be conditional because those values may not be meaningful or returned for every algorithm.</li>
+</ol>
+<p>I cannot render the diagrams in this review environment, but their syntax follows standard Mermaid flowchart and sequence-diagram forms.</p>
+<h2>3. Questions an interviewer may ask</h2>
+<ul>
+<li>What exactly does “100M/min” mean: sustained peak, one-minute burst, or average over a longer interval?</li>
+<li>What is the expected request distribution across regions, and what happens if one region receives most traffic?</li>
+<li>How many quota checks occur per request, and can all of them be updated atomically in the chosen Redis Cluster topology?</li>
+<li>How does Redis Cluster hash-slot placement work for account and API-key counters? What is the hot-shard risk?</li>
+<li>Why choose a separate limiter service instead of gateway-local code? What latency does the extra hop add?</li>
+<li>How do you prevent double charging if the limiter commits a decision but the response is lost?</li>
+<li>What does a 429 response’s <code>Retry-After</code> represent for a token bucket?</li>
+<li>How do regional token buckets enforce a global quota? Can you quantify the maximum overshoot?</li>
+<li>What is the behavior if a policy update reaches only two of three regions?</li>
+<li>How does a Redis failover affect active token buckets? Can acknowledged writes be lost?</li>
+<li>How are active keys and TTLs estimated? What is the memory impact of deduplication keys?</li>
+<li>What is the fail-open policy for expensive or abuse-sensitive endpoints?</li>
+<li>How do you avoid retry storms during Redis overload?</li>
+<li>What does “no eviction” mean operationally if memory is exhausted?</li>
+<li>How would you validate throughput and p99 latency without relying on vendor headline numbers?</li>
+<li>What is the capacity plan during region failure plus a traffic burst at the same time?</li>
+</ul>
+<h2>4. Improvements for a fresher-level submission</h2>
+<ul>
+<li>Add a <strong>one-page assumptions box</strong> near the start, explicitly separating given facts, example assumptions, and unknowns.</li>
+<li>Add a <strong>simple worked request example</strong> with an account bucket and API-key bucket, showing token values before and after, and the result when one bucket denies.</li>
+<li>Add a <strong>small comparison table for three-region quotas</strong>, using an example total quota and showing independent local buckets versus allocated regional budgets.</li>
+<li>Explain the Redis atomicity limitation in plain language: one script can safely update keys in one slot; multiple slots require a different design or weaker atomicity.</li>
+<li>Add a low/base/high <strong>key-count and memory sensitivity table</strong>, while keeping per-key overhead clearly illustrative.</li>
+<li>Add the missing dependency-timeout branch to the request-flow diagram.</li>
+<li>Make the operational choices concrete with a short example: for instance, fail-open for low-risk reads and fail-closed or restricted local allowance for high-cost writes, explicitly labeled as a proposal.</li>
+<li>Keep the current open questions, but prioritize the few that drive architecture: global quota precision, region count/failover, burst envelope, active cardinality, and latency/availability objectives.</li>
+</ul>
+<p>The strongest interview-ready improvement is to make the relationship between <strong>regional state, Redis Cluster atomicity, and global quota accuracy</strong> explicit. Those three concerns determine whether the proposed fast path can deliver the intended enforcement semantics.</p>
+<p>Improve the existing DESIGN.md using the interview review below.</p>
+<p>Make these changes:</p>
+<ol>
+<li>Add a clear assumptions box separating confirmed facts, planning assumptions, and unknown requirements.</li>
+<li>Explain Redis Cluster atomicity and hash-slot limitations in simple technical language. Explain the trade-off of hash-tagging related quota keys.</li>
+<li>Add a worked example showing account and API-key token buckets before and after a request, including the case where one bucket denies the request.</li>
+<li>Explain token bucket behavior with a burst example and add the sliding-window counter approximation formula.</li>
+<li>Add a three-region quota allocation example comparing independent regional buckets with allocated regional budgets. Clearly explain when overshoot can happen.</li>
+<li>Add low/base/high active-key and memory sensitivity scenarios. Clearly label all memory figures as illustrative, not production capacity recommendations. Explain the 30% headroom assumption as a sensitivity point.</li>
+<li>Clarify retry arithmetic and explain retry amplification during overload.</li>
+<li>Improve the three Mermaid diagrams:<ul>
+<li>Show telemetry from all regions.</li>
+<li>Show policy distribution and independent regional Redis clusters.</li>
+<li>Show Redis timeout and fallback behavior in the request sequence.</li>
+</ul>
+</li>
+<li>Add an illustrative latency budget breakdown, clearly marked for validation rather than an approved SLO.</li>
+<li>Explain Redis recovery with a simple example, including possible loss of recent writes.</li>
+<li>Add a combined region-failure and burst-capacity scenario.</li>
+<li>Keep all existing useful sections, assumptions, trade-offs, and open questions.</li>
+</ol>
+<p>Important:</p>
+<ul>
+<li>Do not invent benchmark results, cloud-provider capabilities, or confirmed business requirements.</li>
+<li>Do not claim production readiness.</li>
+<li>Keep explanations understandable for a fresher but technically credible for an engineering interviewer.</li>
+<li>Review all calculations and Mermaid syntax after editing.</li>
+<li>At the end, summarize exactly what changed and list any remaining limitations.</li>
+</ul>
+<p>Worked for 2m 50s</p>
+<p>&amp;#x20; Edited DESIGN.md+37-6</p>
+<p>&amp;#x20; Edited DESIGN.md+6-0</p>
+<p>&amp;#x20; Edited DESIGN.md+1-1</p>
+<p>Updated DESIGN.md with the requested interview-review improvements. No implementation code or benchmark results were added, and the document does not claim production readiness.</p>
+<p>Changes include:</p>
+<ul>
+<li>Added an assumptions table separating confirmed facts, planning assumptions, and unknown requirements.</li>
+<li>Explained Redis Cluster hash slots, multi-key script limits, and the hot-shard trade-off when related quota keys share a hash tag.</li>
+<li>Added an account and API-key token-bucket example covering both an allowed request and a denied request with no partial deduction.</li>
+<li>Added a token-bucket burst walkthrough and the sliding-window counter approximation formula with an example.</li>
+<li>Compared independent regional quota buckets with allocated budgets and explained overshoot, stranded budget, and lease-partition trade-offs.</li>
+<li>Added low, base, and high active-key and memory scenarios. Labeled the memory values as illustrative and the 30% headroom as an arbitrary sensitivity point.</li>
+<li>Clarified retry-rate arithmetic and described retry amplification under overload.</li>
+<li>Added an illustrative latency budget for validation, a Redis failover example involving a possibly lost recent write, and a combined burst plus region-loss scenario.</li>
+<li>Updated the request sequence diagram to show a Redis timeout and fallback branch.</li>
+</ul>
+<p><strong>Review limitation:</strong> I checked the edited document’s arithmetic and confirmed it contains three fenced Mermaid diagrams. The first diagram still has a duplicate <code>G3 --&gt; O</code> telemetry edge; the duplicate is harmless but should be removed for polish. The timeout sequence represents the error as occurring at the limiter/Redis boundary; exact failure behavior depends on the selected Redis deployment. No Mermaid renderer was available for a rendered visual check.</p>
+<p>Please make one final cleanup in DESIGN.md:</p>
+<ol>
+<li>Remove the duplicate G3 --&gt; O telemetry edge from the first Mermaid diagram.</li>
+<li>Check all three Mermaid diagrams for duplicate or incorrect connections.</li>
+<li>Recheck the arithmetic and consistency of the updated examples.</li>
+<li>Do not change the architecture or add new features.</li>
+<li>Report the final review results and confirm the file is saved.</li>
+</ol>
+<p>Worked for 25s</p>
+<p>&amp;#x20; Edited DESIGN.md+0-3</p>
+<p>Saved the final cleanup to DESIGN.md.</p>
+<ul>
+<li>Removed the duplicate <code>G3 --&gt; O</code> telemetry edge. The first diagram now shows telemetry from each region’s gateway and limiter once.</li>
+<li>Checked all three diagrams: the regional diagram shows independent Redis clusters without implying cross-region counter replication; the request sequence includes the timeout and fallback path. No other duplicate or incorrect connections were found.</li>
+<li>Rechecked the calculations: the request-rate conversions, low/base/high memory scenarios, 30% sensitivity figures, token-bucket example, sliding-window approximation, and combined burst/failure scenario are consistent.</li>
+</ul>
+<p>No architecture or features were changed, and no benchmark or production-capacity claims were added.</p>
+
+</main>
+<footer>Prepared from the supplied Markdown conversation transcript. The conversation content is preserved; this page adds presentation styling only.</footer>
+</body>
+</html>
